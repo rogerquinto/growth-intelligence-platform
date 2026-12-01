@@ -23,7 +23,7 @@ engine = create_engine(DATABASE_URL)
 
 
 def generate_synthetic_data():
-    print("🚀 Iniciando a geração de dados sintéticos com validação de integridade...")
+    print("Iniciando a geração de dados sintéticos com validação de integridade...")
 
     sources = ['google', 'instagram', 'direct', 'email', 'facebook']
     mediums = ['organic', 'cpc', 'social', 'newsletter', 'none']
@@ -94,14 +94,14 @@ def generate_synthetic_data():
     df_seo = pd.DataFrame(seo_pages)
 
     # --- 5. Ingestão no Banco de Dados (Load) ---
-    print("📥 Inserindo dados com segurança no banco 'growthint'...")
+    print("Inserindo dados com segurança no banco 'growthint'...")
 
     df_customers.to_sql('customers', con=engine, if_exists='append', index=False)
     df_sessions.to_sql('sessions', con=engine, if_exists='append', index=False)
     df_orders.to_sql('orders', con=engine, if_exists='append', index=False)
     df_seo.to_sql('seo_pages', con=engine, if_exists='append', index=False)
 
-    print("✅ Ingestão concluída com sucesso e dados validados!")
+    print("Ingestão concluída com sucesso e dados validados!")
 
 
 if __name__ == "__main__":
