@@ -26,44 +26,44 @@ def run_data_quality_checks():
 
     errors_found = 0
 
-    # --- Teste 1: Chaves Primárias Duplicadas ---
+    #  Teste 1: Chaves Primárias Duplicadas 
     print("\n[Teste 1] Verificando duplicidade de IDs...")
     if df_customers['customer_id'].duplicated().any():
-        print("❌ ERRO: Existem customer_ids duplicados!")
+        print("ERRO: Existem customer_ids duplicados!")
         errors_found += 1
     else:
-        print("✅ Sucesso: Nenhum customer_id duplicado.")
+        print("Sucesso: Nenhum customer_id duplicado.")
 
     if df_orders['order_id'].duplicated().any():
-        print("❌ ERRO: Existem order_ids duplicados!")
+        print("ERRO: Existem order_ids duplicados!")
         errors_found += 1
     else:
-        print("✅ Sucesso: Nenhum order_id duplicado.")
+        print("Sucesso: Nenhum order_id duplicado.")
 
-    # --- Teste 2: Integridade Referencial (Órfãos) ---
-    print("\n[Teste 2] Verificando registros órfãos...")
+    # Teste 2: Integridade Referencial 
+    print("\n[Teste 2] Verificando registros...")
     orphaned_orders = df_orders[~df_orders['customer_id'].isin(df_customers['customer_id'])]
     if not orphaned_orders.empty:
-        print(f"❌ ERRO: Encontrados {len(orphaned_orders)} pedidos sem cliente correspondente!")
+        print(f"ERRO: Encontrados {len(orphaned_orders)} pedidos sem cliente correspondente!")
         errors_found += 1
     else:
-        print("✅ Sucesso: Todos os pedidos pertencem a clientes válidos.")
+        print("Sucesso: Todos os pedidos pertencem a clientes válidos.")
 
-    # --- Teste 3: Regras de Negócio (Valores Negativos ou Lógicos) ---
+    # Teste 3: Regras de Negócio 
     print("\n[Teste 3] Verificando consistência financeira e de datas...")
     negative_revenue = df_orders[df_orders['revenue'] < 0]
     if not negative_revenue.empty:
-        print(f"❌ ERRO: Encontrados {len(negative_revenue)} pedidos com receita negativa!")
+        print(f"ERRO: Encontrados {len(negative_revenue)} pedidos com receita negativa!")
         errors_found += 1
     else:
-        print("✅ Sucesso: Nenhuma receita negativa encontrada.")
+        print("Sucesso: Nenhuma receita negativa encontrada.")
 
-    # --- Resumo Final ---
+    # Resumo Final 
     print("\n" + "=" * 40)
     if errors_found == 0:
-        print("🎉 RELATÓRIO: Todos os testes passaram! Base 100% íntegra.")
+        print("RELATÓRIO: Todos os testes passaram! Base 100% íntegra.")
     else:
-        print(f"⚠️ RELATÓRIO: A auditoria encontrou {errors_found} erro(s) crítico(s).")
+        print(f"RELATÓRIO: A auditoria encontrou {errors_found} erro(s) crítico(s).")
     print("=" * 40)
 
 
